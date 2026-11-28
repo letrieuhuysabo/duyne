@@ -1,0 +1,3493 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenLara Warehouse Workstation</title>
+
+<style id="base-style">
+/* =====================================================
+   DESIGN SYSTEM — MODERN SAAS / EUCALYPTUS WORKSTATION
+===================================================== */
+:root {
+    --bg-canvas: #D1E2D5;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F6F9F7;
+    --bg-muted: #EDF3EF;
+    --border-light: #DCE6DF;
+    --border-focus: #1B5E3A;
+    --text-primary: #111814;
+    --text-secondary: #4A5D51;
+    --text-muted: #788B7F;
+    --accent-primary: #164E31;
+    --accent-hover: #0F3923;
+    --accent-soft: #E5F2EA;
+    --danger-bg: #FEF2F2;
+    --danger-text: #B91C1C;
+    --danger-border: #FECACA;
+    --warn-bg: #FFFBEB;
+    --warn-text: #B45309;
+    --warn-border: #FDE68A;
+    --shadow-sm: 0 1px 3px rgba(17, 24, 20, 0.04), 0 1px 2px rgba(17, 24, 20, 0.03);
+    --shadow-md: 0 10px 25px -5px rgba(17, 24, 20, 0.06), 0 4px 10px -2px rgba(17, 24, 20, 0.03);
+    --shadow-label: 0 8px 20px rgba(17, 24, 20, 0.09);
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    line-height: 1.45;
+}
+
+.mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+.num-tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+.container {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 20px 24px 36px 24px;
+}
+
+/* =====================================================
+   TOP HEADER & SEGMENTED STATION SWITCHER
+===================================================== */
+.header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(17, 24, 20, 0.08);
+}
+
+.brand-block {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.brand-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--accent-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(22, 78, 49, 0.25);
+}
+
+h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: var(--text-primary);
+}
+
+.version-pill {
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--accent-primary);
+    padding: 2px 8px;
+    border-radius: 99px;
+    border: 1px solid rgba(22, 78, 49, 0.15);
+    letter-spacing: 0.3px;
+}
+
+.sub-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding-left: 42px;
+}
+
+.brand-credit {
+    font-style: italic;
+    color: var(--text-secondary);
+    opacity: 0.85;
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: none;
+}
+
+/* Segmented Control Switcher */
+.station-nav {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(8px);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid rgba(17, 24, 20, 0.08);
+    gap: 4px;
+}
+
+.station-btn {
+    border: none;
+    border-radius: 9px;
+    padding: 9px 18px;
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-secondary);
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.station-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.station-btn.active {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(17, 24, 20, 0.08), 0 1px 2px rgba(17, 24, 20, 0.04);
+}
+
+.station-btn.active svg {
+    color: var(--accent-primary);
+}
+
+/* =====================================================
+   SURFACE CARDS & HEADERS
+===================================================== */
+.panel {
+    background: var(--bg-surface);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.panel-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: -0.1px;
+}
+
+.panel-title svg {
+    color: var(--accent-primary);
+}
+
+/* =====================================================
+   FORM CONTROLS
+===================================================== */
+.field-group {
+    margin-bottom: 14px;
+}
+
+.field-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    letter-spacing: 0.1px;
+}
+
+input[type="text"],
+input[type="number"],
+input:not([type]),
+select {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    transition: all 0.15s ease;
+}
+
+input:hover, select:hover {
+    border-color: #B8C9BE;
+}
+
+input:focus, select:focus {
+    outline: none;
+    background: #FFFFFF;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(22, 78, 49, 0.12);
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* =====================================================
+   STATION A: PRINT WORKSPACE
+===================================================== */
+.print-station-grid {
+    display: grid;
+    grid-template-columns: 410px 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+/* SKU Identity Card */
+.sku-identity-card {
+    padding: 12px 14px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    border-radius: 11px;
+    margin-bottom: 16px;
+}
+
+.sku-identity-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.sku-identity-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+.sku-status-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.sku-specs-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.spec-box {
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 6px 8px;
+    text-align: center;
+}
+
+.spec-box-key {
+    display: block;
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.spec-box-val {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 3 Template Selector Cards */
+.label-type-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.ltype-card {
+    border: 1.5px solid var(--border-light);
+    background: var(--bg-subtle);
+    border-radius: 11px;
+    padding: 11px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.ltype-card:hover {
+    border-color: #9EB5A6;
+    background: #FFFFFF;
+}
+
+.ltype-card.active {
+    border-color: var(--accent-primary);
+    background: var(--accent-soft);
+    color: var(--accent-primary);
+    box-shadow: 0 2px 6px rgba(22, 78, 49, 0.1);
+}
+
+.ltype-card svg {
+    color: var(--text-secondary);
+    transition: color 0.16s ease;
+}
+
+.ltype-card.active svg {
+    color: var(--accent-primary);
+}
+
+.ltype-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.ltype-card.active .ltype-title {
+    color: var(--accent-primary);
+}
+
+.ltype-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* Buttons */
+.btn-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.btn {
+    flex: 1;
+    height: 42px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: all 0.15s ease;
+    padding: 0 14px;
+}
+
+.btn-primary {
+    background: var(--text-primary);
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background: #26332B;
+    transform: translateY(-1px);
+}
+
+.btn-accent {
+    background: var(--accent-primary);
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(22, 78, 49, 0.22);
+}
+
+.btn-accent:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+.btn-soft {
+    background: var(--bg-muted);
+    color: var(--text-primary);
+    border: 1px solid var(--border-light);
+}
+
+.btn-soft:hover {
+    background: #E1ECE5;
+}
+
+.btn-danger-soft {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-border);
+}
+
+.btn-danger-soft:hover {
+    background: #FEE2E2;
+}
+
+/* Precision Dot-Grid Preview Canvas */
+.preview-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 480px;
+    border-radius: 12px;
+    overflow: auto;
+    padding: 32px;
+    background-color: #F4F7F5;
+    background-image: radial-gradient(#C8D6CD 1px, transparent 1px);
+    background-size: 16px 16px;
+    border: 1px solid var(--border-light);
+}
+
+.sheet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.empty-preview-state {
+    text-align: center;
+    color: var(--text-muted);
+    max-width: 280px;
+}
+
+.empty-preview-state svg {
+    opacity: 0.45;
+    margin-bottom: 8px;
+}
+
+.empty-preview-state p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* QR Progress Pill */
+.qr-progress-box {
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    gap: 6px;
+}
+
+.qr-progress-box.loading {
+    display: inline-flex;
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    border: 1px solid var(--warn-border);
+}
+
+.qr-progress-box.ready {
+    display: inline-flex;
+    background: var(--accent-soft);
+    color: var(--accent-primary);
+    border: 1px solid #B7DEC6;
+}
+
+.qr-progress-box.error {
+    display: inline-flex;
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-border);
+}
+
+/* =====================================================
+   EXACT PRINTABLE LABEL DIMENSIONS (MATCHING IMAGE_020E4D)
+===================================================== */
+.label {
+    width: 50mm;
+    height: 30mm;
+    background: white;
+    border: 1px solid #B0BDB5;
+    position: relative;
+    overflow: hidden;
+    padding: 1.8mm;
+    box-shadow: var(--shadow-label);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.qr {
+    position: absolute;
+    left: 1.8mm;
+    top: 3.4mm;
+    width: 16.5mm;
+    height: 16.5mm;
+    object-fit: contain;
+}
+
+.info {
+    position: absolute;
+    left: 19.3mm;
+    right: 1.6mm;
+    top: 2.5mm;
+    height: 18.8mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    line-height: 1.15;
+    word-break: break-word;
+    overflow: hidden;
+}
+
+.line1 {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 0.6mm;
+    white-space: nowrap;
+}
+
+.line2 {
+    font-size: 8.8pt;
+    font-weight: 400;
+    color: #111;
+    margin-bottom: 0.5mm;
+    white-space: nowrap;
+}
+
+.line3 {
+    font-size: 9pt;
+    font-weight: 600;
+    color: #111;
+    white-space: nowrap;
+}
+
+.code {
+    position: absolute;
+    left: 1.5mm;
+    right: 1.5mm;
+    bottom: 1.8mm;
+    text-align: center;
+    font-size: 7.5pt;
+    font-weight: 800;
+    color: #000;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* QR Box 50x30mm */
+.box-badge-top {
+    background: #111;
+    color: #fff;
+    font-size: 8pt;
+    font-weight: 900;
+    padding: 0.45mm 2mm;
+    border-radius: 1mm;
+    letter-spacing: 0.25px;
+    margin-bottom: 0.8mm;
+    white-space: nowrap;
+}
+
+.box-line1-bold {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #000;
+    line-height: 1.15;
+    margin-bottom: 0.4mm;
+}
+
+.box-line2-sub {
+    font-size: 8.5pt;
+    font-weight: 400;
+    color: #111;
+    line-height: 1.15;
+    margin-bottom: 0.3mm;
+}
+
+.box-line3-sub {
+    font-size: 8.5pt;
+    font-weight: 400;
+    color: #111;
+    line-height: 1.15;
+}
+
+/* 6x4 Inch (152.4 x 101.6 mm) Landscape Box Label: 2 dòng căn thẳng lề trái + QR 24mm góc dưới phải */
+.a6-label {
+    width: 152.4mm;
+    height: 101.6mm;
+    background: white;
+    border: 1px solid #B0BDB5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 7mm 8mm;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-label);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.a6-main-info {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    text-align: left;
+    max-width: 100%;
+}
+
+.a6-sku-text {
+    font-size: 66.5pt;
+    font-weight: 800;
+    color: #000;
+    letter-spacing: 0.4px;
+    line-height: 1.15;
+    margin-bottom: 1.5mm;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+.a6-bottom-row {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 4mm;
+}
+
+.a6-qty-text {
+    font-size: 66.5pt;
+    font-weight: 800;
+    color: #000;
+    line-height: 1.05;
+    white-space: nowrap;
+}
+
+.a6-qr-corner {
+    width: 24mm;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    background: #FFFFFF;
+}
+
+.a6-qr-img {
+    width: 24mm;
+    height: 24mm;
+    object-fit: contain;
+    display: block;
+}
+
+.a6-qr-code-txt {
+    margin-top: 1mm;
+    font-size: 5.5pt;
+    font-weight: 700;
+    color: #222;
+    text-align: center;
+    white-space: nowrap;
+    line-height: 1.1;
+}
+
+/* =====================================================
+   STATION B: AUDIT COCKPIT (2-TIER + ASYMMETRIC 2-COLUMN)
+===================================================== */
+.audit-station-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.audit-setup-bar {
+    background: var(--bg-surface);
+    border-radius: 16px;
+    padding: 14px 20px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.setup-bar-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.setup-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.setup-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--border-light);
+    margin: 0 2px;
+}
+
+.prebox-popover-wrap {
+    position: relative;
+}
+
+.prebox-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 340px;
+    max-width: 90vw;
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 16px 36px rgba(17, 24, 20, 0.16);
+    z-index: 60;
+    display: none;
+}
+
+.prebox-popover.open {
+    display: block;
+}
+
+.audit-main-grid {
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.sku-compact-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin-top: 12px;
+    font-size: 12.5px;
+}
+
+.sku-compact-code {
+    font-weight: 800;
+    color: var(--accent-primary);
+    font-size: 13.5px;
+}
+
+.sku-compact-specs {
+    color: var(--text-secondary);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.unified-cockpit-card {
+    background: linear-gradient(155deg, #164E31 0%, #0D321F 100%);
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 18px 16px 16px 16px;
+    margin-top: 12px;
+    box-shadow: 0 10px 24px rgba(22, 78, 49, 0.22);
+}
+
+.unified-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.unified-hero-row {
+    text-align: center;
+    padding: 4px 0 12px 0;
+}
+
+.unified-sub-pills {
+    display: inline-flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.unified-metrics-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.u-metric-box {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 9px;
+    padding: 7px 6px;
+    text-align: center;
+    color: var(--text-primary);
+}
+
+.u-metric-lbl {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+}
+
+.u-metric-val {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 800;
+    margin-top: 2px;
+}
+
+.scan-input-box {
+    height: 46px !important;
+    border: 2px solid var(--accent-primary) !important;
+    background: #FFFFFF !important;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+    box-shadow: 0 2px 6px rgba(22, 78, 49, 0.08);
+}
+
+.scan-input-box:focus {
+    box-shadow: 0 0 0 4px rgba(22, 78, 49, 0.16) !important;
+}
+
+.meta-list {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    border-radius: 11px;
+    padding: 10px 14px;
+    margin-top: 14px;
+}
+
+.meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 13px;
+}
+
+.meta-row:last-child {
+    border-bottom: none;
+}
+
+.meta-key {
+    color: var(--text-secondary);
+}
+
+.meta-val {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Feedback Banner */
+.scan-feedback {
+    margin-top: 14px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 12.5px;
+    line-height: 1.4;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-light);
+}
+
+.scan-feedback svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.scan-feedback.ok {
+    background: var(--accent-soft);
+    color: var(--accent-primary);
+    border-color: #A7D7BA;
+}
+
+.scan-feedback.warn-dup {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    border-color: var(--warn-border);
+}
+
+.scan-feedback.err-wrong {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border-color: var(--danger-border);
+}
+
+/* Hero Counter Card */
+.cockpit-counter-card {
+    background: linear-gradient(145deg, #164E31 0%, #0E3521 100%);
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 20px 18px;
+    text-align: center;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 20px rgba(22, 78, 49, 0.22);
+}
+
+.cockpit-sku-tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    color: #E2F3E8;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 11px;
+    border-radius: 99px;
+    letter-spacing: 0.4px;
+}
+
+.cockpit-big-num {
+    font-size: 58px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.05;
+    margin: 8px 0 4px 0;
+    letter-spacing: -1.5px;
+}
+
+.cockpit-unit-sub {
+    font-size: 11px;
+    color: #A8CBB6;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.cockpit-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.pill-stat {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #F0F7F3;
+}
+
+/* Data Tables */
+.table-wrap {
+    max-height: 295px;
+    overflow-y: auto;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    text-align: left;
+}
+
+.data-table th {
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    padding: 9px 11px;
+    font-weight: 700;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid var(--border-light);
+    z-index: 1;
+}
+
+.data-table td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--bg-muted);
+    vertical-align: middle;
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+    background: #FAFCFB;
+}
+
+.status-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.tag-ok { background: var(--accent-soft); color: var(--accent-primary); }
+.tag-box { background: var(--text-primary); color: #FFFFFF; }
+.tag-dup { background: var(--warn-bg); color: var(--warn-text); }
+.tag-err { background: var(--danger-bg); color: var(--danger-text); }
+
+/* Toolbar buttons in Right Column */
+.toolbar-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.mini-btn {
+    height: 34px;
+    border: 1px solid var(--border-light);
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 0 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.14s ease;
+}
+
+.mini-btn:hover {
+    background: var(--bg-muted);
+    border-color: #B8C9BE;
+}
+
+.mini-btn.danger {
+    color: var(--danger-text);
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+}
+
+.mini-btn.danger:hover {
+    background: #FEE2E2;
+}
+
+.icon-del-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.14s ease;
+}
+
+.icon-del-btn:hover {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+.footer-hint {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 1080px) {
+    .audit-main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Trang 2 đi kèm Nhãn Hộp 6x4 inch: 4 tem QR Box phóng to phủ kín 100% trang (mỗi tem 76.2 x 50.8 mm) */
+.a6-qr-page {
+    width: 152.4mm;
+    height: 101.6mm;
+    background: #FFFFFF;
+    border: 1px solid #B0BDB5;
+    box-shadow: var(--shadow-label);
+    display: grid;
+    grid-template-columns: repeat(2, 50%);
+    grid-template-rows: repeat(2, 50%);
+    padding: 0;
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.a6-qr-page .label {
+    width: 100%;
+    height: 100%;
+    padding: 3.5mm;
+    border: none;
+    border-right: 1px dashed #9AA9A0;
+    border-bottom: 1px dashed #9AA9A0;
+    box-shadow: none;
+}
+
+.a6-qr-page .label:nth-child(2n) {
+    border-right: none;
+}
+
+.a6-qr-page .label:nth-child(n+3) {
+    border-bottom: none;
+}
+
+.a6-qr-page .qr {
+    left: 3.5mm;
+    top: 5.5mm;
+    width: 31mm;
+    height: 31mm;
+}
+
+.a6-qr-page .info {
+    left: 36.5mm;
+    right: 3mm;
+    top: 5.5mm;
+    height: 31mm;
+}
+
+.a6-qr-page .box-badge-top {
+    font-size: 12.5pt;
+    padding: 0.8mm 3.2mm;
+    border-radius: 1.5mm;
+    margin-bottom: 1.6mm;
+}
+
+.a6-qr-page .box-line1-bold {
+    font-size: 15pt;
+    margin-bottom: 0.9mm;
+}
+
+.a6-qr-page .box-line2-sub,
+.a6-qr-page .box-line3-sub {
+    font-size: 13pt;
+    margin-bottom: 0.6mm;
+}
+
+.a6-qr-page .code {
+    bottom: 3.5mm;
+    font-size: 12pt;
+    letter-spacing: 0.35px;
+}
+
+@media (max-width: 880px) {
+    .print-station-grid,
+    .audit-main-grid {
+        grid-template-columns: 1fr;
+    }
+    .audit-col-right {
+        grid-column: span 1;
+    }
+    .sub-row {
+        padding-left: 0;
+    }
+    .a6-label,
+    .a6-qr-page {
+        transform: scale(0.62);
+        transform-origin: top center;
+    }
+}
+
+
+/* =====================================================
+   PRE-SCAN BOX LABEL BATCH (NHÃN HỘP SA/BE-SKU SL: XXX)
+===================================================== */
+.box-batch-card {
+    margin-top: 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    border-radius: 11px;
+    padding: 10px 12px;
+}
+
+.box-batch-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.box-batch-inputs {
+    display: grid;
+    grid-template-columns: 82px 1fr 84px auto;
+    gap: 6px;
+    align-items: center;
+}
+
+.box-batch-inputs input,
+.box-batch-inputs select {
+    height: 34px !important;
+    font-size: 12px !important;
+    padding: 0 8px !important;
+    border-radius: 8px !important;
+}
+
+.box-batch-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.box-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF;
+    border: 1px solid #B7DEC6;
+    color: var(--accent-primary);
+    border-radius: 99px;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.box-chip button {
+    border: none;
+    background: transparent;
+    color: var(--danger-text);
+    font-weight: 800;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    font-size: 12px;
+}
+
+/* =====================================================
+   PRE-AUDIT IMPORT & BRAND TARGET VARIANCE STYLES
+===================================================== */
+.audit-config-strip {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+}
+
+.audit-config-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.audit-config-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--text-secondary);
+}
+
+.brand-segmented {
+    display: inline-flex;
+    background: var(--bg-muted);
+    padding: 3px;
+    border-radius: 9px;
+    border: 1px solid var(--border-light);
+    gap: 3px;
+    width: 100%;
+}
+
+.brand-pill-btn {
+    flex: 1;
+    height: 32px;
+    border: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-secondary);
+    transition: all 0.14s ease;
+}
+
+.brand-pill-btn.active {
+    background: var(--accent-primary);
+    color: #FFFFFF;
+    box-shadow: 0 1px 4px rgba(22, 78, 49, 0.22);
+}
+
+.live-target-box {
+    margin-top: 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    border-radius: 11px;
+    padding: 10px 12px;
+}
+
+.live-target-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.target-metric-cell {
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 6px 8px;
+    text-align: center;
+}
+
+.target-metric-lbl {
+    display: block;
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.target-metric-val {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    margin-top: 1px;
+    color: var(--text-primary);
+}
+
+.diff-match { color: var(--accent-primary); }
+.diff-over { color: #1D4ED8; }
+.diff-short { color: var(--danger-text); }
+
+.summary-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.kpi-mini-card {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 8px 10px;
+}
+
+.kpi-mini-lbl {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.kpi-mini-val {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-top: 2px;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 20, 0.45);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 16px;
+}
+
+.modal-backdrop.open {
+    display: flex;
+}
+
+.modal-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 560px;
+    padding: 20px 22px;
+    box-shadow: 0 20px 45px rgba(17, 24, 20, 0.22);
+    border: 1px solid var(--border-light);
+}
+
+.modal-textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    resize: vertical;
+}
+
+.modal-textarea:focus {
+    outline: none;
+    background: #FFFFFF;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(22, 78, 49, 0.12);
+}
+</style>
+
+<!-- DYNAMIC PRINT STYLESHEET -->
+<style id="dynamic-print-style"></style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- =================================================
+         HEADER BAR
+    ================================================== -->
+    <header class="header-bar">
+        <div class="brand-block">
+            <div class="brand-title-row">
+                <div class="brand-logo-mark">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                </div>
+                <h1>GREENLARA WAREHOUSE</h1>
+                <span class="version-pill">WORKSTATION</span>
+            </div>
+            <div class="sub-row">
+                <em class="brand-credit" contenteditable="false" draggable="false">Product by Duong Duy - Technical Specialist</em>
+            </div>
+        </div>
+
+        <nav class="station-nav" role="tablist">
+            <button id="nav-print" class="station-btn active" onclick="switchStation('print')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Trạm In Tem Nhãn
+            </button>
+            <button id="nav-audit" class="station-btn" onclick="switchStation('audit')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+                Trạm Kiểm Kê Kho
+            </button>
+        </nav>
+    </header>
+
+
+    <!-- =================================================
+         STATION A: TRẠM IN TEM NHÃN (2 CỘT)
+    ================================================== -->
+    <main id="station-print" class="print-station-grid">
+
+        <!-- CỘT TRÁI: ĐIỀU KHIỂN -->
+        <section class="panel form-panel">
+            <div class="panel-header">
+                <h2 class="panel-title">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                    Cấu Hình Tem In
+                </h2>
+            </div>
+
+            <!-- Nhập SKU 1 lần duy nhất -->
+            <div id="sharedSkuInputWrap" class="field-group">
+                <div class="field-label">
+                    <span>Mã SKU sản phẩm</span>
+                    <span class="mono" style="font-size: 11px; color: var(--text-muted);">7 KÝ TỰ</span>
+                </div>
+                <input
+                    id="sharedSku"
+                    class="mono"
+                    placeholder="VD: STS1500, XTN8100..."
+                    maxlength="7"
+                    autocomplete="off"
+                    style="font-weight: 700; font-size: 15.5px; letter-spacing: 0.5px;"
+                >
+            </div>
+
+            <!-- Thẻ nhận diện thông số SKU -->
+            <div id="sharedSkuCard" class="sku-identity-card">
+                <div class="sku-identity-top">
+                    <span class="sku-identity-label">Thông số sản phẩm</span>
+                    <span id="sharedSkuState" class="sku-status-pill">Chờ nhập mã</span>
+                </div>
+                <div class="sku-specs-row">
+                    <div class="spec-box">
+                        <span class="spec-box-key">Phân loại</span>
+                        <span class="spec-box-val" id="chipLine1">—</span>
+                    </div>
+                    <div class="spec-box">
+                        <span class="spec-box-key">Màu da</span>
+                        <span class="spec-box-val" id="chipLine2">—</span>
+                    </div>
+                    <div class="spec-box">
+                        <span class="spec-box-key">Kích thước</span>
+                        <span class="spec-box-val" id="chipLine3">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chọn quy cách tem -->
+            <div class="field-group">
+                <div class="field-label"><span>Quy cách tem nhãn</span></div>
+                <div class="label-type-grid">
+                    <div id="cardTypeSingle" class="ltype-card active" onclick="selectPrintLabelType('single')">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                        <span class="ltype-title">Tem Lẻ</span>
+                        <span class="ltype-sub">50×30mm</span>
+                    </div>
+                    <div id="cardTypeBox" class="ltype-card" onclick="selectPrintLabelType('box')">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/></svg>
+                        <span class="ltype-title">QR Box</span>
+                        <span class="ltype-sub">4 tem / 1 tem</span>
+                    </div>
+                    <div id="cardTypeA6" class="ltype-card" onclick="selectPrintLabelType('a6')">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="10" x2="18" y2="10"/><line x1="6" y1="14" x2="14" y2="14"/></svg>
+                        <span class="ltype-title">Nhãn Hộp</span>
+                        <span class="ltype-sub">152×102mm</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cấu hình Tem Lẻ & QR Box -->
+            <div id="configThermalFields" class="field-group">
+                <div id="boxLayoutWrap" style="display: none; margin-bottom: 12px;">
+                    <div class="field-label"><span>Khổ giấy in QR Box</span></div>
+                    <select id="boxPaperLayout" onchange="updateBoxLayoutMode()">
+                        <option value="grid4">4 tem phủ kín tờ 6×4 inch (152,4 × 101,6 mm)</option>
+                        <option value="single50">Tem nhiệt rời 50 × 30 mm (1 tem / nhãn)</option>
+                    </select>
+                </div>
+
+                <div class="two-col">
+                    <div>
+                        <div class="field-label"><span id="thermalQtyLabel">Số lượng tem</span></div>
+                        <input id="thermalPrintQty" class="num-tabular" type="number" min="1" max="500" value="1">
+                    </div>
+
+                    <div id="boxPackSizeField" style="display: none;">
+                        <div class="field-label"><span style="color: var(--accent-primary);">SL miếng / Box</span></div>
+                        <input id="boxPackSize" class="num-tabular" type="number" min="1" max="9999" value="50">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cấu hình Nhãn Hộp A6 Ngang (Chỉ Trang 1) -->
+            <div id="configA6Fields" class="field-group" style="display: none;">
+                <div class="two-col" style="margin-bottom: 12px;">
+                    <div>
+                        <div class="field-label"><span>Thương hiệu</span></div>
+                        <select id="a6Brand" onchange="clearPreviewSheet()">
+                            <option value="SA">SA</option>
+                            <option value="BE">BE</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <div class="field-label"><span>Số lượng (SL)</span></div>
+                        <input id="a6ItemQty" class="num-tabular" type="number" min="1" max="99999" value="200">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="field-label"><span>Số tờ nhãn hộp cần in</span></div>
+                    <input id="a6PrintCopies" class="num-tabular" type="number" min="1" max="100" value="1">
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="generateLabels()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Tạo Xem Trước
+                </button>
+                <button class="btn btn-accent" onclick="executePrint()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    In Tem Ngay
+                </button>
+            </div>
+
+            <div class="footer-hint" id="printStationHint">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span>Khổ giấy: Tem nhiệt 50 × 30 mm • QR 18 × 18 mm</span>
+            </div>
+        </section>
+
+        <!-- CỘT PHẢI: BÀN CẮT KỸ THUẬT XEM TRƯỚC -->
+        <section class="panel">
+            <div class="panel-header">
+                <h2 class="panel-title">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span id="previewHeaderTitle">Xem trước</span>
+                </h2>
+                <div id="qrProgress" class="qr-progress-box" aria-live="polite">
+                    <span id="qrProgressText">Đang tải QR: 0/0</span>
+                </div>
+            </div>
+
+            <div class="preview-wrap">
+                <div id="sheet" class="sheet">
+                    <div class="empty-preview-state">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                        <p>Nhập mã SKU bên trái và bấm <b>Tạo Xem Trước</b> để kiểm tra bố cục tem trước khi in.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- =================================================
+         STATION B: TRẠM KIỂM KÊ KHO (2 TẦNG + 2 CỘT)
+    ================================================== -->
+    <main id="station-audit" class="audit-station-shell" style="display: none;">
+
+        <!-- TẦNG 1: THANH THIẾT LẬP CA KIỂM KÊ -->
+        <section class="audit-setup-bar">
+            <div class="setup-bar-left">
+                <span class="audit-config-title" style="margin-right: 2px;">Dữ liệu ca:</span>
+                <button type="button" class="mini-btn" onclick="document.getElementById('auditFileInput').click()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Tải File
+                </button>
+                <button type="button" class="mini-btn" onclick="openPasteImportModal()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Dán Số Liệu
+                </button>
+                <input type="file" id="auditFileInput" accept=".csv,.txt,.tsv" style="display: none;" onchange="handleAuditFileUpload(event)">
+                <span id="importedSkuCountBadge" class="version-pill num-tabular">0 dòng file</span>
+
+                <div class="setup-divider"></div>
+
+                <!-- Popover danh sách Nhãn Hộp đã quét trước -->
+                <div class="prebox-popover-wrap">
+                    <button type="button" class="mini-btn" onclick="togglePreBoxPopover(event)">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                        <span>Nhãn Hộp (<span id="preBoxBrandFilterLbl">ALL</span>):</span>
+                        <b id="boxBatchTotalBadge" class="num-tabular" style="color: var(--accent-primary);">0 hộp • 0 miếng</b>
+                    </button>
+                    <div id="preBoxPopover" class="prebox-popover" onclick="event.stopPropagation()">
+                        <div class="box-batch-header">
+                            <span class="audit-config-title">Danh sách Nhãn Hộp đã quét QR</span>
+                            <button type="button" class="icon-del-btn" onclick="closePreBoxPopover()" title="Đóng">✕</button>
+                        </div>
+                        <div id="preBoxChipsList" class="box-batch-chips"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setup-bar-right">
+                <span class="audit-config-title">Thương hiệu:</span>
+                <div class="brand-segmented" role="group" aria-label="Chọn thương hiệu kiểm kê" style="width: auto; min-width: 270px;">
+                    <button type="button" id="brandBtnALL" class="brand-pill-btn active" style="padding: 0 12px;" onclick="selectAuditBrand('ALL')">Tất cả mã</button>
+                    <button type="button" id="brandBtnSA" class="brand-pill-btn" style="padding: 0 12px;" onclick="selectAuditBrand('SA')">SA</button>
+                    <button type="button" id="brandBtnBE" class="brand-pill-btn" style="padding: 0 12px;" onclick="selectAuditBrand('BE')">BE</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TẦNG 2: 2 CỘT BẤT ĐỐI XỨNG -->
+        <div class="audit-main-grid">
+
+            <!-- CỘT TRÁI (440px): BUỒNG LÁI QUÉT MÃ -->
+            <section class="panel">
+                <div class="panel-header" style="margin-bottom: 14px; padding-bottom: 10px;">
+                    <h2 class="panel-title">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+                        Quét Kiểm Kê
+                    </h2>
+                    <span id="scanStatsSummary" class="num-tabular" style="font-size: 12px; font-weight: 600; color: var(--text-muted);">
+                        Trùng: 0 • Sai: 0
+                    </span>
+                </div>
+
+                <!-- Ô nhận dữ liệu máy quét -->
+                <div class="field-group" style="margin-bottom: 0;">
+                    <div class="field-label">
+                        <span style="color: var(--accent-primary);">Ô nhận dữ liệu máy quét</span>
+                        <span style="font-size: 11px; color: var(--text-muted);">TỰ ĐỘNG NHẬN MÃ • ENTER CHỐT</span>
+                    </div>
+                    <input
+                        id="qrScannerInput"
+                        class="scan-input-box mono"
+                        placeholder="Quét QR Nhãn Hộp, QR Box hoặc Tem Lẻ..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <!-- Dòng định danh SKU chuẩn gọn 1 hàng -->
+                <div class="sku-compact-strip">
+                    <span id="countVerifySku" class="sku-compact-code mono">Chờ quét mã đầu</span>
+                    <span class="sku-compact-specs">
+                        <span id="countVerify1">—</span> • <span id="countVerify2">—</span> • <span id="countVerify3">—</span>
+                    </span>
+                </div>
+
+                <!-- Dải thông tin Nhãn Hộp đã ghi nhận cho mã đang kiểm (hiển thị minh bạch khi > 0) -->
+                <div id="activePreBoxNotice" style="display: none; margin-top: 8px; padding: 7px 11px; border-radius: 9px; background: var(--accent-soft); border: 1px solid #B7DEC6; font-size: 12px; font-weight: 700; color: var(--accent-primary); align-items: center; justify-content: space-between;">
+                    <span id="activePreBoxNoticeText">Đã ghi nhận từ Nhãn Hộp: 0 miếng</span>
+                    <span class="mono" id="activePreBoxNoticeCode" style="font-size: 11px; opacity: 0.85;"></span>
+                </div>
+
+                <!-- Khối đồng hồ số lượng & đối chiếu 4 chỉ số hợp nhất -->
+                <div class="unified-cockpit-card">
+                    <div class="unified-card-top">
+                        <span class="cockpit-sku-tag mono" id="cockpitSkuBadge">CHỜ QUÉT MÃ ĐẦU</span>
+                        <span id="liveTargetCodeLbl" class="mono" style="font-size: 12px; font-weight: 700; color: #C7E8D3;">ALL</span>
+                    </div>
+
+                    <div class="unified-hero-row">
+                        <div class="cockpit-big-num num-tabular" id="counterHeroNum" style="margin: 4px 0 2px 0;">0</div>
+                        <div class="cockpit-unit-sub">Số lượng quét trực tiếp (QR Box + Tem Lẻ)</div>
+                        <div class="unified-sub-pills num-tabular">
+                            <span class="pill-stat" id="statBoxCount" style="padding: 4px 10px;">Box: 0 (0)</span>
+                            <span class="pill-stat" id="statSingleCount" style="padding: 4px 10px;">Lẻ: 0</span>
+                        </div>
+                    </div>
+
+                    <div class="unified-metrics-bar num-tabular">
+                        <div class="u-metric-box">
+                            <span class="u-metric-lbl">SL File</span>
+                            <span id="liveTargetExpected" class="u-metric-val">—</span>
+                        </div>
+                        <div class="u-metric-box">
+                            <span class="u-metric-lbl">Nhãn Hộp</span>
+                            <span id="liveTargetBoxLabel" class="u-metric-val" style="color: var(--accent-primary);">0</span>
+                        </div>
+                        <div class="u-metric-box">
+                            <span class="u-metric-lbl">Quét Mới</span>
+                            <span id="liveTargetScanned" class="u-metric-val">0</span>
+                        </div>
+                        <div class="u-metric-box">
+                            <span class="u-metric-lbl">Lệch</span>
+                            <span id="liveTargetDiff" class="u-metric-val">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dải thông báo phản hồi -->
+                <div id="scanFeedback" class="scan-feedback" aria-live="polite" style="margin-top: 12px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <span>Sẵn sàng quét. Quét Nhãn Hộp để ghi nhận trước, hoặc quét QR Box (+50) / Tem Lẻ (+1) để đếm mã.</span>
+                </div>
+
+                <!-- Cụm nút hành động -->
+                <div class="btn-group" style="margin-top: 12px;">
+                    <button class="btn btn-accent" onclick="commitCurrentSkuSession()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Chốt Mã &amp; Đếm Mã Mới <span style="opacity: 0.8; font-weight: 500; font-size: 12px;">[Enter]</span>
+                    </button>
+                </div>
+
+                <div class="btn-group" style="margin-top: 8px;">
+                    <button class="btn btn-soft" style="height: 36px; font-size: 12.5px;" onclick="testAlertSound()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                        Thử Loa
+                    </button>
+                    <button class="btn btn-danger-soft" style="height: 36px; font-size: 12.5px;" onclick="resetCurrentSkuOnly()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                        Hủy Mã Này
+                    </button>
+                </div>
+
+                <!-- Nhật ký quét mã hiện tại -->
+                <div class="field-label" style="margin-top: 14px; margin-bottom: 6px;">
+                    <span>Lịch sử quét phiên này</span>
+                </div>
+                <div class="table-wrap" style="max-height: 175px;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Mã QR</th>
+                                <th style="width: 58px;">Cộng</th>
+                                <th style="width: 82px;">Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scanHistoryBody">
+                            <tr>
+                                <td colspan="3" style="text-align: center; color: var(--text-muted); padding: 20px;">
+                                    Chưa có lượt quét nào trong phiên.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- CỘT PHẢI (1fr): BẢNG TỔNG HỢP ĐÃ CHỐT -->
+            <section class="panel">
+                <div class="panel-header" style="margin-bottom: 14px; padding-bottom: 10px;">
+                    <h2 class="panel-title">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        Bảng Tổng Hợp Kiểm Kê
+                    </h2>
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <span id="totalCommittedSkuBadge" class="version-pill num-tabular">0 mã</span>
+                        <button class="mini-btn" onclick="copyInventorySummary()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            Copy Dán Sheets
+                        </button>
+                        <button class="mini-btn" onclick="exportInventoryCsv()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Xuất Excel (.CSV)
+                        </button>
+                        <button class="mini-btn" style="color: var(--text-muted); border-color: transparent; background: transparent;" onclick="clearAllCommittedData()" title="Làm mới toàn bộ ca kiểm kê">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                            Làm mới ca
+                        </button>
+                    </div>
+                </div>
+
+                <div class="summary-kpi-strip num-tabular">
+                    <div class="kpi-mini-card">
+                        <div class="kpi-mini-lbl">Tổng SL File (<span id="kpiBrandLbl">Tất cả</span>)</div>
+                        <div class="kpi-mini-val" id="kpiTotalExpected" style="font-size: 18px;">0</div>
+                    </div>
+                    <div class="kpi-mini-card" style="background: var(--accent-soft); border-color: #B7DEC6;">
+                        <div class="kpi-mini-lbl" style="color: var(--accent-primary);">Tổng Thực Tế (Hộp + Quét)</div>
+                        <div class="kpi-mini-val" id="kpiTotalActual" style="font-size: 18px; color: var(--accent-primary);">0</div>
+                    </div>
+                    <div class="kpi-mini-card">
+                        <div class="kpi-mini-lbl">Chênh Lệch Tổng</div>
+                        <div class="kpi-mini-val" id="kpiTotalDiff" style="font-size: 18px;">0</div>
+                    </div>
+                </div>
+
+                <div class="table-wrap" style="max-height: 530px;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Mã &amp; Quy cách</th>
+                                <th style="width: 68px; text-align: right;">SL File</th>
+                                <th style="width: 78px; text-align: right;">Nhãn Hộp</th>
+                                <th style="width: 70px; text-align: right;">Quét</th>
+                                <th style="width: 72px; text-align: right;">Tổng</th>
+                                <th style="width: 76px; text-align: right;">Lệch</th>
+                                <th style="width: 36px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="committedSummaryBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 42px;">
+                                    Tải file số liệu, quét QR Nhãn Hộp trước rồi chọn thương hiệu <b>SA</b> hoặc <b>BE</b> để bắt đầu kiểm kê.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- MODAL DÁN SỐ LIỆU KIỂM KÊ TỪ EXCEL / SHEETS -->
+<div id="pasteImportModal" class="modal-backdrop" onclick="if(event.target===this) closePasteImportModal()">
+    <div class="modal-card">
+        <div class="panel-header" style="margin-bottom: 12px; padding-bottom: 10px;">
+            <h3 class="panel-title">Nhập / Dán Số Liệu Kiểm Kê Trước</h3>
+            <button type="button" class="icon-del-btn" onclick="closePasteImportModal()" title="Đóng">✕</button>
+        </div>
+        <p style="margin: 0 0 10px 0; font-size: 12.5px; color: var(--text-secondary);">
+            Hỗ trợ định dạng mỗi dòng gồm <b>Mã</b> và <b>Số lượng</b> (cách nhau bởi dấu tab, dấu phẩy hoặc dấu cách).<br>
+            Ví dụ: <span class="mono">BE-STN1500&nbsp;&nbsp;10</span> hoặc <span class="mono">SA-STS1500, 50</span> hoặc <span class="mono">STN1500&nbsp;&nbsp;10</span> (tự áp cho thương hiệu đang chọn).
+        </p>
+        <textarea id="pasteImportTextarea" class="modal-textarea" placeholder="BE-STN1500&#9;10&#10;BE-STS1500&#9;25&#10;SA-STN1500&#9;15"></textarea>
+        <div class="btn-group" style="margin-top: 14px;">
+            <button type="button" class="btn btn-soft" onclick="closePasteImportModal()">Hủy</button>
+            <button type="button" class="btn btn-accent" onclick="applyPastedAuditData()">Lưu Số Liệu Vào Ca</button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* =====================================================
+   1. CHUYỂN ĐỔI PHÂN HỆ LỚN
+===================================================== */
+let activeStation = "print";
+
+function switchStation(station) {
+    activeStation = station;
+    const printEl = document.getElementById("station-print");
+    const auditEl = document.getElementById("station-audit");
+    const navPrint = document.getElementById("nav-print");
+    const navAudit = document.getElementById("nav-audit");
+
+    if (station === "print") {
+        printEl.style.display = "grid";
+        auditEl.style.display = "none";
+        navPrint.classList.add("active");
+        navAudit.classList.remove("active");
+    } else {
+        printEl.style.display = "none";
+        auditEl.style.display = "flex";
+        navPrint.classList.remove("active");
+        navAudit.classList.add("active");
+        setTimeout(() => document.getElementById("qrScannerInput").focus(), 50);
+    }
+}
+
+/* =====================================================
+   2. BẢNG QUY ĐỔI SKU DÙNG CHUNG
+===================================================== */
+const firstCodeMap = {
+    "S": "Che sẹo",
+    "X": "Che xăm"
+};
+
+const secondCodeMap = {
+    "TS": "Da trắng sáng",
+    "TN": "Da tự nhiên",
+    "TV": "Da thiên vàng"
+};
+
+const sizeCodeMap = {
+    "1500": "1,5 cm",
+    "2670": "2,6x7 cm",
+    "8100": "8x10 cm",
+    "6190": "6x19 cm",
+    "1014": "10x14 cm",
+    "1420": "14x20 cm"
+};
+
+function parseSkuCode(rawSku) {
+    const sku = rawSku.trim().toUpperCase();
+    if (!sku) return { valid: false, empty: true };
+
+    if (!/^[A-Z][A-Z]{2}\d{4}$/.test(sku)) {
+        return { valid: false, error: "Cần 3 chữ + 4 số" };
+    }
+
+    const firstCode = sku.substring(0, 1);
+    const secondCode = sku.substring(1, 3);
+    const sizeCode = sku.substring(3, 7);
+
+    const line1 = firstCodeMap[firstCode];
+    const line2 = secondCodeMap[secondCode];
+    const line3 = sizeCodeMap[sizeCode];
+
+    if (!line1 || !line2 || !line3) {
+        return {
+            valid: false,
+            line1: line1 || "—",
+            line2: line2 || "—",
+            line3: line3 || "—",
+            error: "Chưa có trong bảng mã"
+        };
+    }
+
+    return { valid: true, sku, line1, line2, line3 };
+}
+
+function esc(text) {
+    return String(text).replace(/[&<>"']/g, function(match) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[match];
+    });
+}
+
+/* =====================================================
+   3. STATION A: TRẠM IN TEM NHÃN
+===================================================== */
+let selectedPrintType = "single";
+
+function clearPreviewSheet() {
+    document.getElementById("sheet").innerHTML = `
+        <div class="empty-preview-state">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            <p>Bấm <b>Tạo Xem Trước</b> để khởi tạo tem theo cấu hình đã chọn.</p>
+        </div>
+    `;
+    resetQrProgress();
+}
+
+function updateSharedSkuCard() {
+    const raw = document.getElementById("sharedSku").value;
+    const stateEl = document.getElementById("sharedSkuState");
+    const c1 = document.getElementById("chipLine1");
+    const c2 = document.getElementById("chipLine2");
+    const c3 = document.getElementById("chipLine3");
+
+    clearPreviewSheet();
+    const parsed = parseSkuCode(raw);
+
+    if (parsed.empty) {
+        stateEl.textContent = "Chờ nhập mã";
+        stateEl.style.color = "var(--text-muted)";
+        c1.textContent = "—";
+        c2.textContent = "—";
+        c3.textContent = "—";
+        return false;
+    }
+
+    if (!parsed.valid) {
+        stateEl.textContent = parsed.error;
+        stateEl.style.color = "var(--warn-text)";
+        c1.textContent = parsed.line1 || "—";
+        c2.textContent = parsed.line2 || "—";
+        c3.textContent = parsed.line3 || "—";
+        return false;
+    }
+
+    stateEl.textContent = "Hợp lệ • " + parsed.sku;
+    stateEl.style.color = "var(--accent-primary)";
+    c1.textContent = parsed.line1;
+    c2.textContent = parsed.line2;
+    c3.textContent = parsed.line3;
+    return true;
+}
+
+document.getElementById("sharedSku").addEventListener("input", updateSharedSkuCard);
+
+function selectPrintLabelType(type) {
+    selectedPrintType = type;
+
+    document.getElementById("cardTypeSingle").classList.toggle("active", type === "single");
+    document.getElementById("cardTypeBox").classList.toggle("active", type === "box");
+    document.getElementById("cardTypeA6").classList.toggle("active", type === "a6");
+
+    updatePrintStationUI();
+}
+
+function updateBoxLayoutMode() {
+    clearPreviewSheet();
+    const layout = document.getElementById("boxPaperLayout").value;
+    const qtyLabel = document.getElementById("thermalQtyLabel");
+    const hintEl = document.getElementById("printStationHint");
+
+    if (layout === "grid4") {
+        qtyLabel.textContent = "Số tờ in (4 tem/tờ)";
+        hintEl.querySelector("span").textContent = "Khổ giấy: 152,4 × 101,6 mm (4 tem QR Box phủ kín trang)";
+        setA6PrintCss();
+    } else {
+        qtyLabel.textContent = "Số lượng tem";
+        hintEl.querySelector("span").textContent = "Khổ giấy: Tem nhiệt 50 × 30 mm • Mã BOX-SKU-SL-XXXXXX";
+        setThermalPrintCss();
+    }
+}
+
+function updatePrintStationUI() {
+    clearPreviewSheet();
+
+    const configThermal = document.getElementById("configThermalFields");
+    const boxLayoutWrap = document.getElementById("boxLayoutWrap");
+    const boxPackField = document.getElementById("boxPackSizeField");
+    const configA6 = document.getElementById("configA6Fields");
+    const qtyLabel = document.getElementById("thermalQtyLabel");
+
+    const previewTitle = document.getElementById("previewHeaderTitle");
+    const hintEl = document.getElementById("printStationHint");
+
+    if (selectedPrintType === "single") {
+        configThermal.style.display = "block";
+        boxLayoutWrap.style.display = "none";
+        boxPackField.style.display = "none";
+        configA6.style.display = "none";
+        qtyLabel.textContent = "Số lượng tem";
+        previewTitle.textContent = "Xem trước";
+        hintEl.querySelector("span").textContent = "Khổ giấy: Tem nhiệt 50 × 30 mm • QR 18 × 18 mm";
+        setThermalPrintCss();
+    } else if (selectedPrintType === "box") {
+        configThermal.style.display = "block";
+        boxLayoutWrap.style.display = "block";
+        boxPackField.style.display = "block";
+        configA6.style.display = "none";
+        previewTitle.textContent = "Xem trước";
+        updateBoxLayoutMode();
+    } else if (selectedPrintType === "a6") {
+        configThermal.style.display = "none";
+        boxLayoutWrap.style.display = "none";
+        configA6.style.display = "block";
+        previewTitle.textContent = "Xem trước";
+        hintEl.querySelector("span").textContent = "Khổ giấy: 152,4 × 101,6 mm (2 dòng căn trái + QR 24×24 mm góc dưới phải)";
+        setA6PrintCss();
+    }
+}
+
+function setThermalPrintCss() {
+    document.getElementById("dynamic-print-style").textContent = `
+        @media print {
+            @page { size: 50mm 30mm; margin: 0; }
+            html, body {
+                width: 50mm !important; min-width: 50mm !important;
+                margin: 0 !important; padding: 0 !important;
+                background: #fff !important;
+            }
+            /* Mặc định ẩn toàn bộ Workstation, chỉ mở vùng xem trước tem. */
+            body * { visibility: hidden !important; }
+            #station-print { display: block !important; }
+            #station-print > .panel:not(.form-panel),
+            #station-print > .panel:not(.form-panel) #sheet,
+            #station-print > .panel:not(.form-panel) #sheet * {
+                visibility: visible !important;
+            }
+            .container {
+                width: 50mm !important; max-width: none !important;
+                margin: 0 !important; padding: 0 !important;
+            }
+            #station-print {
+                position: static !important; display: block !important;
+                width: 50mm !important; margin: 0 !important; padding: 0 !important;
+            }
+            #station-print > .panel:not(.form-panel) {
+                position: absolute !important; top: 0 !important; left: 0 !important;
+                display: block !important; width: 50mm !important;
+                margin: 0 !important; padding: 0 !important;
+                border: 0 !important; border-radius: 0 !important;
+                box-shadow: none !important; background: #fff !important;
+            }
+            #station-print .panel-header { display: none !important; }
+            .preview-wrap, #sheet {
+                display: block !important; width: 50mm !important;
+                margin: 0 !important; padding: 0 !important;
+                border: 0 !important; box-shadow: none !important;
+                background: #fff !important; overflow: visible !important;
+            }
+            .label {
+                display: block !important; width: 50mm !important; height: 30mm !important;
+                margin: 0 !important; padding: 2.2mm !important;
+                border: 0 !important; box-shadow: none !important;
+                page-break-after: always !important; break-after: page !important;
+            }
+            .label:last-child { page-break-after: auto !important; break-after: auto !important; }
+        }
+    `;
+}
+
+function setA6PrintCss() {
+    document.getElementById("dynamic-print-style").textContent = `
+        @media print {
+            @page { size: 152.4mm 101.6mm; margin: 0; }
+            html, body {
+                width: 152.4mm !important; min-width: 152.4mm !important;
+                height: 101.6mm !important; margin: 0 !important;
+                padding: 0 !important; background: #fff !important;
+            }
+            /* Chỉ in nội dung trong vùng Xem trước. */
+            body * { visibility: hidden !important; }
+            #station-print { display: block !important; }
+            #station-print > .panel:not(.form-panel),
+            #station-print > .panel:not(.form-panel) #sheet,
+            #station-print > .panel:not(.form-panel) #sheet * {
+                visibility: visible !important;
+            }
+            .container {
+                width: 152.4mm !important; max-width: none !important;
+                margin: 0 !important; padding: 0 !important;
+            }
+            #station-print {
+                position: static !important; display: block !important;
+                width: 152.4mm !important; margin: 0 !important; padding: 0 !important;
+            }
+            #station-print > .panel:not(.form-panel) {
+                position: absolute !important; top: 0 !important; left: 0 !important;
+                display: block !important; width: 152.4mm !important;
+                margin: 0 !important; padding: 0 !important;
+                border: 0 !important; border-radius: 0 !important;
+                box-shadow: none !important; background: #fff !important;
+            }
+            #station-print .panel-header { display: none !important; }
+            .preview-wrap, #sheet {
+                display: block !important; width: 152.4mm !important;
+                margin: 0 !important; padding: 0 !important;
+                border: 0 !important; box-shadow: none !important;
+                background: #fff !important; overflow: visible !important;
+            }
+            .a6-label {
+                display: flex !important; flex-direction: column !important;
+                justify-content: center !important; align-items: flex-start !important;
+                text-align: left !important;
+                width: 152.4mm !important; height: 101.6mm !important;
+                margin: 0 !important; padding: 7mm 8mm !important;
+                border: 0 !important; box-shadow: none !important;
+                transform: none !important;
+                page-break-after: always !important; break-after: page !important;
+            }
+            .a6-qr-page {
+                display: grid !important;
+                grid-template-columns: repeat(2, 50%) !important;
+                grid-template-rows: repeat(2, 50%) !important;
+                width: 152.4mm !important; height: 101.6mm !important;
+                margin: 0 !important; padding: 0 !important;
+                border: 0 !important; box-shadow: none !important;
+                transform: none !important;
+                page-break-after: always !important; break-after: page !important;
+            }
+            .a6-qr-page .label {
+                width: 100% !important; height: 100% !important;
+                padding: 3.5mm !important;
+                border: 0 !important;
+                border-right: 0.25mm dashed #888 !important;
+                border-bottom: 0.25mm dashed #888 !important;
+                box-shadow: none !important;
+                page-break-after: auto !important; break-after: auto !important;
+            }
+            .a6-qr-page .label:nth-child(2n) {
+                border-right: 0 !important;
+            }
+            .a6-qr-page .label:nth-child(n+3) {
+                border-bottom: 0 !important;
+            }
+            #sheet > *:last-child {
+                page-break-after: auto !important; break-after: auto !important;
+            }
+        }
+    `;
+}
+
+let totalQrCount = 0;
+let loadedQrCount = 0;
+let failedQrCount = 0;
+
+function resetQrProgress() {
+    totalQrCount = 0;
+    loadedQrCount = 0;
+    failedQrCount = 0;
+    const box = document.getElementById("qrProgress");
+    box.className = "qr-progress-box";
+    box.style.display = "none";
+}
+
+function updateQrProgressUI() {
+    const box = document.getElementById("qrProgress");
+    const text = document.getElementById("qrProgressText");
+
+    if (totalQrCount === 0) {
+        box.style.display = "none";
+        return;
+    }
+
+    box.style.display = "inline-flex";
+
+    if (failedQrCount > 0 && (loadedQrCount + failedQrCount >= totalQrCount)) {
+        box.className = "qr-progress-box error";
+        text.textContent = `QR: ${loadedQrCount}/${totalQrCount} (Lỗi ${failedQrCount})`;
+    } else if (loadedQrCount >= totalQrCount) {
+        box.className = "qr-progress-box ready";
+        text.textContent = `QR sẵn sàng: ${loadedQrCount}/${totalQrCount}`;
+    } else {
+        box.className = "qr-progress-box loading";
+        text.textContent = `Đang tải QR: ${loadedQrCount}/${totalQrCount}...`;
+    }
+}
+
+function randomCode(len = 8) {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let result = "";
+    for (let i = 0; i < len; i++) {
+        result += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return result;
+}
+
+function qrUrl(text) {
+    return "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" + encodeURIComponent(text);
+}
+
+function appendThermalCard(sheet, usedCodes, itemData, isBox, boxPackSize) {
+    const randLen = isBox ? 6 : 8;
+    let random;
+    do {
+        random = randomCode(randLen);
+    } while (usedCodes.has(random));
+    usedCodes.add(random);
+
+    const fullCode = isBox
+        ? `BOX-${itemData.sku}-${boxPackSize}-${random}`
+        : `GLR-${itemData.sku}-${random}`;
+
+    const label = document.createElement("div");
+    label.className = "label";
+
+    const img = document.createElement("img");
+    img.className = "qr";
+    img.alt = "QR";
+    let retried = false;
+
+    img.onload = function() {
+        loadedQrCount++;
+        updateQrProgressUI();
+    };
+
+    img.onerror = function() {
+        if (!retried) {
+            retried = true;
+            setTimeout(() => {
+                img.src = qrUrl(fullCode) + "&t=" + Date.now();
+            }, 600);
+        } else {
+            failedQrCount++;
+            updateQrProgressUI();
+        }
+    };
+
+    img.src = qrUrl(fullCode);
+
+    const infoDiv = document.createElement("div");
+    infoDiv.className = "info";
+
+    if (!isBox) {
+        infoDiv.innerHTML = `
+            <div class="line1">${esc(itemData.line1)}</div>
+            <div class="line2">${esc(itemData.line2)}</div>
+            <div class="line3">${esc(itemData.line3)}</div>
+        `;
+    } else {
+        infoDiv.innerHTML = `
+            <div class="box-badge-top">BOX • SL: ${esc(boxPackSize)}</div>
+            <div class="box-line1-bold">${esc(itemData.line1)}</div>
+            <div class="box-line2-sub">${esc(itemData.line2)}</div>
+            <div class="box-line3-sub">${esc(itemData.line3)}</div>
+        `;
+    }
+
+    const codeDiv = document.createElement("div");
+    codeDiv.className = "code";
+    codeDiv.textContent = fullCode;
+
+    label.appendChild(img);
+    label.appendChild(infoDiv);
+    label.appendChild(codeDiv);
+    sheet.appendChild(label);
+}
+
+function generateLabels() {
+    const sheet = document.getElementById("sheet");
+    sheet.innerHTML = "";
+    resetQrProgress();
+
+    const parsed = parseSkuCode(document.getElementById("sharedSku").value);
+    if (!parsed.valid) {
+        alert("Vui lòng nhập mã SKU hợp lệ trước khi tạo tem (VD: STS1500).");
+        clearPreviewSheet();
+        document.getElementById("sharedSku").focus();
+        return;
+    }
+
+    if (selectedPrintType === "single") {
+        let qty = parseInt(document.getElementById("thermalPrintQty").value) || 1;
+        qty = Math.max(1, Math.min(500, qty));
+
+        const usedCodes = new Set();
+        totalQrCount = qty;
+        loadedQrCount = 0;
+        failedQrCount = 0;
+        updateQrProgressUI();
+
+        for (let i = 0; i < qty; i++) {
+            appendThermalCard(sheet, usedCodes, parsed, false, 1);
+        }
+    } else if (selectedPrintType === "box") {
+        let qty = parseInt(document.getElementById("thermalPrintQty").value) || 1;
+        qty = Math.max(1, Math.min(500, qty));
+        let boxPackSize = parseInt(document.getElementById("boxPackSize").value) || 50;
+
+        if (boxPackSize < 1) {
+            alert("Số lượng miếng trong 1 Box phải lớn hơn 0.");
+            clearPreviewSheet();
+            return;
+        }
+
+        const boxLayout = document.getElementById("boxPaperLayout").value;
+        const usedCodes = new Set();
+
+        if (boxLayout === "grid4") {
+            totalQrCount = qty * 4;
+            loadedQrCount = 0;
+            failedQrCount = 0;
+            updateQrProgressUI();
+
+            for (let p = 0; p < qty; p++) {
+                const qrPage = document.createElement("div");
+                qrPage.className = "a6-qr-page";
+                for (let b = 0; b < 4; b++) {
+                    appendThermalCard(qrPage, usedCodes, parsed, true, boxPackSize);
+                }
+                sheet.appendChild(qrPage);
+            }
+        } else {
+            totalQrCount = qty;
+            loadedQrCount = 0;
+            failedQrCount = 0;
+            updateQrProgressUI();
+
+            for (let i = 0; i < qty; i++) {
+                appendThermalCard(sheet, usedCodes, parsed, true, boxPackSize);
+            }
+        }
+    } else if (selectedPrintType === "a6") {
+        const brand = document.getElementById("a6Brand").value;
+        const itemQty = parseInt(document.getElementById("a6ItemQty").value);
+        if (!itemQty || itemQty < 1) {
+            alert("Vui lòng nhập số lượng miếng (SL) hợp lệ.");
+            clearPreviewSheet();
+            return;
+        }
+        let copies = parseInt(document.getElementById("a6PrintCopies").value) || 1;
+        copies = Math.max(1, Math.min(100, copies));
+
+        const usedCodes = new Set();
+        totalQrCount = copies;
+        loadedQrCount = 0;
+        failedQrCount = 0;
+        updateQrProgressUI();
+
+        const fullLabelCode = `${brand}-${parsed.sku}`;
+        for (let i = 0; i < copies; i++) {
+            let random;
+            do {
+                random = randomCode(6);
+            } while (usedCodes.has(random));
+            usedCodes.add(random);
+
+            const boxLabelQrCode = `BOXLAB-${brand}-${parsed.sku}-${itemQty}-${random}`;
+
+            const card = document.createElement("div");
+            card.className = "a6-label";
+            card.innerHTML = `
+                <div class="a6-main-info">
+                    <div class="a6-sku-text">${esc(fullLabelCode)}</div>
+                    <div class="a6-bottom-row">
+                        <div class="a6-qty-text">SL: ${esc(itemQty)}</div>
+                        <div class="a6-qr-corner">
+                            <img class="a6-qr-img" alt="QR Nhãn Hộp">
+                            <div class="a6-qr-code-txt mono">${esc(boxLabelQrCode)}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const img = card.querySelector(".a6-qr-img");
+            let retried = false;
+            img.onload = function() {
+                loadedQrCount++;
+                updateQrProgressUI();
+            };
+            img.onerror = function() {
+                if (!retried) {
+                    retried = true;
+                    setTimeout(() => {
+                        img.src = qrUrl(boxLabelQrCode) + "&t=" + Date.now();
+                    }, 600);
+                } else {
+                    failedQrCount++;
+                    updateQrProgressUI();
+                }
+            };
+            img.src = qrUrl(boxLabelQrCode);
+
+            fitA6LabelText(card);
+            sheet.appendChild(card);
+        }
+    }
+}
+
+// Tự động co chữ nhãn hộp 2 dòng căn trái; dòng SL chừa góc QR 24mm bên phải.
+function fitA6LabelText(card) {
+    const maxPt = 66.5;
+    const fullWidthPx = (152.4 - 16) * 96 / 25.4;       // trừ padding trái/phải 8mm
+    const qtyWidthPx = (152.4 - 16 - 28) * 96 / 25.4;   // dòng 2 chừa thêm 28mm cho QR 24mm ở góc dưới phải
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
+    card.querySelectorAll(".a6-sku-text, .a6-qty-text").forEach((el) => {
+        const text = el.textContent || "";
+        const limitPx = el.classList.contains("a6-qty-text") ? qtyWidthPx : fullWidthPx;
+        let fontPt = maxPt;
+        const fontPx = maxPt * 96 / 72;
+        ctx.font = `800 ${fontPx}px Arial`;
+        const measured = ctx.measureText(text).width + Math.max(0, text.length - 1) * 0.4;
+        if (measured > limitPx) {
+            fontPt = maxPt * (limitPx / measured);
+        }
+        el.style.fontSize = `${Math.max(18, fontPt * 0.97)}pt`;
+    });
+}
+
+function executePrint() {
+    const sheet = document.getElementById("sheet");
+    if (!sheet.querySelector(".label, .a6-label")) {
+        generateLabels();
+    }
+    if (!sheet.querySelector(".label, .a6-label")) return;
+
+    if (totalQrCount > 0 && loadedQrCount < totalQrCount) {
+        const proceed = confirm(
+            `Mã QR mới tải được ${loadedQrCount}/${totalQrCount} tem.\n` +
+            `Nếu in ngay có thể bị thiếu mã QR trên một số tem.\n\n` +
+            `Bấm Cancel (Hủy) để chờ tải đủ ${totalQrCount}/${totalQrCount}, hoặc OK để vẫn in.`
+        );
+        if (!proceed) return;
+    }
+
+    window.print();
+}
+
+/* =====================================================
+   4. STATION B: TRẠM KIỂM KÊ KHO
+===================================================== */
+let audioCtx = null;
+
+function playBeep(type) {
+    try {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+
+        if (type === "ok") {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(1050, now);
+            gain.gain.setValueAtTime(0.22, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.12);
+        } else if (type === "box") {
+            [880, 1320].forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                gain.gain.setValueAtTime(0.26, now + idx * 0.1);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.15);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + idx * 0.1);
+                osc.stop(now + idx * 0.1 + 0.15);
+            });
+        } else if (type === "duplicate") {
+            [0, 0.18].forEach(offset => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(420, now + offset);
+                gain.gain.setValueAtTime(1.0, now + offset);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.14);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + offset);
+                osc.stop(now + offset + 0.14);
+            });
+        } else if (type === "error") {
+            [0, 0.16, 0.32].forEach(offset => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = "sawtooth";
+                osc.frequency.setValueAtTime(260, now + offset);
+                gain.gain.setValueAtTime(1.0, now + offset);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.13);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + offset);
+                osc.stop(now + offset + 0.13);
+            });
+        }
+    } catch (e) {
+        console.warn("Audio alert unavailable:", e);
+    }
+}
+
+function testAlertSound() {
+    playBeep("error");
+    setScanFeedback("err-wrong", "alert", "Đã phát thử tín hiệu âm thanh cảnh báo lỗi / trùng mã.");
+    document.getElementById("qrScannerInput").focus();
+}
+
+const STORAGE_KEY_COMMITTED = "greenlara_inventory_committed_v1";
+const STORAGE_KEY_SCANNED_IDS = "greenlara_inventory_scanned_ids_v1";
+const STORAGE_KEY_IMPORTED_TARGETS = "greenlara_inventory_imported_targets_v1";
+const STORAGE_KEY_AUDIT_BRAND = "greenlara_inventory_audit_brand_v1";
+const STORAGE_KEY_PRE_BOX_LABELS = "greenlara_inventory_pre_box_labels_v1";
+
+let allSessionUniqueCodes = new Set();
+let committedRows = [];
+// importedTargets map key: "BE-STN1500" or "SA-STS1500" -> expected qty number
+let importedTargets = {};
+let selectedAuditBrand = "ALL";
+// Danh sách Nhãn Hộp quét trước: { id, brand, sku, fullLabel, qty }
+let preScannedBoxLabels = [];
+
+let lockedTargetSku = "";
+let currentBoxCount = 0;
+let currentBoxPieces = 0;
+let currentSinglePieces = 0;
+let currentDuplicateCount = 0;
+let currentWrongSkuCount = 0;
+let currentScanLogs = [];
+
+function getLookupKey(brand, rawCode) {
+    const clean = String(rawCode || "").trim().toUpperCase();
+    const m = clean.match(/^(SA|BE)-([A-Z]{3}\d{4})$/);
+    if (m) return `${m[1]}-${m[2]}`;
+    const b = (brand && brand !== "ALL") ? brand : "BE";
+    return `${b}-${clean}`;
+}
+
+function getExpectedQtyForSku(sku, brandOverride) {
+    const activeBrand = brandOverride || selectedAuditBrand;
+    if (activeBrand === "SA" || activeBrand === "BE") {
+        const key = `${activeBrand}-${sku}`;
+        return Object.prototype.hasOwnProperty.call(importedTargets, key) ? importedTargets[key] : null;
+    }
+    const hasSA = Object.prototype.hasOwnProperty.call(importedTargets, `SA-${sku}`);
+    const hasBE = Object.prototype.hasOwnProperty.call(importedTargets, `BE-${sku}`);
+    if (hasSA && hasBE) return importedTargets[`SA-${sku}`] + importedTargets[`BE-${sku}`];
+    if (hasSA) return importedTargets[`SA-${sku}`];
+    if (hasBE) return importedTargets[`BE-${sku}`];
+    if (Object.prototype.hasOwnProperty.call(importedTargets, sku)) return importedTargets[sku];
+    return null;
+}
+
+function getDisplayCodeWithBrand(sku, brandOverride) {
+    const activeBrand = brandOverride || selectedAuditBrand;
+    if (activeBrand === "SA" || activeBrand === "BE") return `${activeBrand}-${sku}`;
+    if (Object.prototype.hasOwnProperty.call(importedTargets, `BE-${sku}`) && !Object.prototype.hasOwnProperty.call(importedTargets, `SA-${sku}`)) {
+        return `BE-${sku}`;
+    }
+    if (Object.prototype.hasOwnProperty.call(importedTargets, `SA-${sku}`) && !Object.prototype.hasOwnProperty.call(importedTargets, `BE-${sku}`)) {
+        return `SA-${sku}`;
+    }
+    return sku;
+}
+
+function formatDiffText(diff) {
+    if (diff === null || diff === undefined || Number.isNaN(diff)) return "—";
+    if (diff === 0) return "0 (Khớp)";
+    return diff > 0 ? `+${diff} (Thừa)` : `${diff} (Thiếu)`;
+}
+
+function getDiffClass(diff) {
+    if (diff === null || diff === undefined || Number.isNaN(diff)) return "";
+    if (diff === 0) return "diff-match";
+    return diff > 0 ? "diff-over" : "diff-short";
+}
+
+function selectAuditBrand(brand) {
+    selectedAuditBrand = brand;
+    ["ALL", "SA", "BE"].forEach(b => {
+        const btn = document.getElementById("brandBtn" + b);
+        if (btn) btn.classList.toggle("active", b === brand);
+    });
+    saveInventoryToStorage();
+    renderPreBoxBatch();
+    updateCounterDisplay();
+    renderCommittedSummary();
+    document.getElementById("qrScannerInput").focus();
+}
+
+function parseImportLines(rawText) {
+    const lines = String(rawText || "").split(/\r?\n/);
+    let count = 0;
+    const defaultBrand = (selectedAuditBrand === "SA" || selectedAuditBrand === "BE") ? selectedAuditBrand : "BE";
+
+    lines.forEach(line => {
+        const trimmed = line.trim();
+        if (!trimmed) return;
+        const parts = trimmed.split(/[\t,;]+|\s+/);
+        if (parts.length < 2) return;
+        const codePart = parts[0].trim().toUpperCase();
+        const qtyPart = parseInt(parts[1].replace(/[^0-9-]/g, ""), 10);
+        if (!codePart || Number.isNaN(qtyPart)) return;
+
+        const m = codePart.match(/^(SA|BE)-([A-Z]{3}\d{4})$/);
+        if (m) {
+            importedTargets[`${m[1]}-${m[2]}`] = qtyPart;
+            count++;
+        } else if (/^[A-Z]{3}\d{4}$/.test(codePart)) {
+            importedTargets[`${defaultBrand}-${codePart}`] = qtyPart;
+            count++;
+        }
+    });
+    return count;
+}
+
+function openPasteImportModal() {
+    const existingLines = Object.entries(importedTargets).map(([k, v]) => `${k}\t${v}`);
+    document.getElementById("pasteImportTextarea").value = existingLines.join("\n");
+    document.getElementById("pasteImportModal").classList.add("open");
+}
+
+function closePasteImportModal() {
+    document.getElementById("pasteImportModal").classList.remove("open");
+    document.getElementById("qrScannerInput").focus();
+}
+
+function applyPastedAuditData() {
+    const text = document.getElementById("pasteImportTextarea").value;
+    importedTargets = {};
+    const added = parseImportLines(text);
+    saveInventoryToStorage();
+    updateImportedBadge();
+    updateCounterDisplay();
+    renderCommittedSummary();
+    closePasteImportModal();
+    setScanFeedback("ok", "ok", `Đã nạp ${added} dòng số liệu kiểm kê. Chọn thương hiệu SA/BE và bắt đầu quét.`);
+}
+
+function handleAuditFileUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        importedTargets = {};
+        const added = parseImportLines(e.target.result || "");
+        saveInventoryToStorage();
+        updateImportedBadge();
+        updateCounterDisplay();
+        renderCommittedSummary();
+        setScanFeedback("ok", "ok", `Đã tải file "${file.name}" (${added} mã). Chọn SA/BE để quét đối chiếu.`);
+    };
+    reader.readAsText(file, "utf-8");
+    event.target.value = "";
+}
+
+function updateImportedBadge() {
+    const totalKeys = Object.keys(importedTargets).length;
+    const badge = document.getElementById("importedSkuCountBadge");
+    if (badge) badge.textContent = `${totalKeys} dòng file`;
+}
+
+function loadSavedInventory() {
+    try {
+        const savedRows = localStorage.getItem(STORAGE_KEY_COMMITTED);
+        if (savedRows) committedRows = JSON.parse(savedRows) || [];
+        const savedIds = localStorage.getItem(STORAGE_KEY_SCANNED_IDS);
+        if (savedIds) allSessionUniqueCodes = new Set(JSON.parse(savedIds) || []);
+        const savedTargets = localStorage.getItem(STORAGE_KEY_IMPORTED_TARGETS);
+        if (savedTargets) importedTargets = JSON.parse(savedTargets) || {};
+        const savedBrand = localStorage.getItem(STORAGE_KEY_AUDIT_BRAND);
+        if (savedBrand && ["ALL", "SA", "BE"].includes(savedBrand)) {
+            selectedAuditBrand = savedBrand;
+        }
+        const savedPreBox = localStorage.getItem(STORAGE_KEY_PRE_BOX_LABELS);
+        if (savedPreBox) preScannedBoxLabels = JSON.parse(savedPreBox) || [];
+    } catch (e) {
+        console.warn("Could not load saved inventory:", e);
+    }
+    ["ALL", "SA", "BE"].forEach(b => {
+        const btn = document.getElementById("brandBtn" + b);
+        if (btn) btn.classList.toggle("active", b === selectedAuditBrand);
+    });
+    updateImportedBadge();
+    renderPreBoxBatch();
+    renderCommittedSummary();
+}
+
+function saveInventoryToStorage() {
+    try {
+        localStorage.setItem(STORAGE_KEY_COMMITTED, JSON.stringify(committedRows));
+        localStorage.setItem(STORAGE_KEY_SCANNED_IDS, JSON.stringify(Array.from(allSessionUniqueCodes)));
+        localStorage.setItem(STORAGE_KEY_IMPORTED_TARGETS, JSON.stringify(importedTargets));
+        localStorage.setItem(STORAGE_KEY_AUDIT_BRAND, selectedAuditBrand);
+        localStorage.setItem(STORAGE_KEY_PRE_BOX_LABELS, JSON.stringify(preScannedBoxLabels));
+    } catch (e) {
+        console.warn("Could not save inventory:", e);
+    }
+}
+
+function updateCountVerifyUI() {
+    const vSku = document.getElementById("countVerifySku");
+    const v1 = document.getElementById("countVerify1");
+    const v2 = document.getElementById("countVerify2");
+    const v3 = document.getElementById("countVerify3");
+    const badgeEl = document.getElementById("cockpitSkuBadge");
+
+    if (!lockedTargetSku) {
+        vSku.textContent = "Chờ quét mã đầu";
+        v1.textContent = "—";
+        v2.textContent = "—";
+        v3.textContent = "—";
+        badgeEl.textContent = "CHỜ QUÉT MÃ ĐẦU";
+        updateCounterDisplay();
+        return;
+    }
+
+    const parsed = parseSkuCode(lockedTargetSku);
+    vSku.textContent = lockedTargetSku;
+    badgeEl.textContent = "SKU CHUẨN: " + lockedTargetSku;
+
+    if (parsed.valid) {
+        v1.textContent = parsed.line1;
+        v2.textContent = parsed.line2;
+        v3.textContent = parsed.line3;
+    } else {
+        v1.textContent = "—";
+        v2.textContent = "—";
+        v3.textContent = "—";
+    }
+    updateCounterDisplay();
+}
+
+function updateCounterDisplay() {
+    const totalPieces = currentBoxPieces + currentSinglePieces;
+    document.getElementById("counterHeroNum").textContent = `${totalPieces}`;
+    document.getElementById("statBoxCount").textContent = `Box: ${currentBoxCount} (${currentBoxPieces})`;
+    document.getElementById("statSingleCount").textContent = `Lẻ: ${currentSinglePieces}`;
+    document.getElementById("scanStatsSummary").textContent =
+        `Trùng: ${currentDuplicateCount} • Sai: ${currentWrongSkuCount}`;
+
+    const codeLbl = document.getElementById("liveTargetCodeLbl");
+    const expEl = document.getElementById("liveTargetExpected");
+    const boxLblEl = document.getElementById("liveTargetBoxLabel");
+    const scEl = document.getElementById("liveTargetScanned");
+    const diffEl = document.getElementById("liveTargetDiff");
+
+    const noticeEl = document.getElementById("activePreBoxNotice");
+    const noticeTxt = document.getElementById("activePreBoxNoticeText");
+    const noticeCode = document.getElementById("activePreBoxNoticeCode");
+
+    if (!lockedTargetSku) {
+        codeLbl.textContent = selectedAuditBrand === "ALL" ? "TẤT CẢ MÃ" : selectedAuditBrand;
+        expEl.textContent = "—";
+        boxLblEl.textContent = "0";
+        scEl.textContent = "0";
+        diffEl.textContent = "—";
+        diffEl.className = "target-metric-val";
+        if (noticeEl) noticeEl.style.display = "none";
+        return;
+    }
+
+    // Chỉ lấy Nhãn Hộp khớp đúng thương hiệu đang kiểm (SA hoặc BE) + SKU đang quét
+    const preBoxPieces = getPreBoxPiecesForSku(lockedTargetSku, selectedAuditBrand);
+    const preBoxCount = getPreBoxCountForSku(lockedTargetSku, selectedAuditBrand);
+    const combinedPieces = totalPieces + preBoxPieces;
+    const displayCode = getDisplayCodeWithBrand(lockedTargetSku);
+    const expected = getExpectedQtyForSku(lockedTargetSku);
+    codeLbl.textContent = displayCode;
+    boxLblEl.textContent = `${preBoxPieces}`;
+    scEl.textContent = `${totalPieces}`;
+
+    if (noticeEl) {
+        if (preBoxPieces > 0) {
+            noticeEl.style.display = "flex";
+            noticeTxt.textContent = `Đã cộng sẵn ${preBoxPieces} miếng (${preBoxCount} Nhãn Hộp)`;
+            noticeCode.textContent = displayCode;
+        } else {
+            noticeEl.style.display = "none";
+        }
+    }
+
+    if (expected === null || expected === undefined) {
+        expEl.textContent = "—";
+        diffEl.textContent = "—";
+        diffEl.className = "target-metric-val";
+    } else {
+        const diff = combinedPieces - expected;
+        expEl.textContent = `${expected}`;
+        diffEl.textContent = diff === 0 ? "0" : (diff > 0 ? `+${diff}` : `${diff}`);
+        diffEl.className = "target-metric-val " + getDiffClass(diff);
+    }
+}
+
+function getFeedbackSvg(type) {
+    if (type === "ok") {
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
+    }
+    if (type === "warn") {
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`;
+    }
+    if (type === "alert") {
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`;
+    }
+    return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`;
+}
+
+function setScanFeedback(cssClass, iconType, message) {
+    const box = document.getElementById("scanFeedback");
+    box.className = "scan-feedback " + cssClass;
+    box.innerHTML = `${getFeedbackSvg(iconType)}<span>${esc(message)}</span>`;
+}
+
+function parseScannedQr(rawCode) {
+    const clean = rawCode.trim().toUpperCase();
+
+    const boxLabelMatch = clean.match(/^BOXLAB-(SA|BE)-([A-Z]{3}\d{4})-(\d+)-[A-Z0-9]{4,12}$/);
+    if (boxLabelMatch) {
+        return {
+            valid: true,
+            kind: "boxlabel",
+            fullCode: clean,
+            brand: boxLabelMatch[1],
+            sku: boxLabelMatch[2],
+            addQty: parseInt(boxLabelMatch[3], 10) || 0,
+            hasUniqueId: true
+        };
+    }
+
+    const boxMatch = clean.match(/^BOX-([A-Z]{3}\d{4})-(\d+)-[A-Z0-9]{4,12}$/);
+    if (boxMatch) {
+        return {
+            valid: true,
+            kind: "box",
+            fullCode: clean,
+            sku: boxMatch[1],
+            addQty: parseInt(boxMatch[2], 10) || 50,
+            hasUniqueId: true
+        };
+    }
+
+    const singleMatch = clean.match(/^GLR-([A-Z]{3}\d{4})-[A-Z0-9]{4,12}$/);
+    if (singleMatch) {
+        return {
+            valid: true,
+            kind: "single",
+            fullCode: clean,
+            sku: singleMatch[1],
+            addQty: 1,
+            hasUniqueId: true
+        };
+    }
+
+    const brandMatch = clean.match(/^(?:SA|BE)-([A-Z]{3}\d{4})$/);
+    if (brandMatch) {
+        return { valid: true, kind: "single", fullCode: clean, sku: brandMatch[1], addQty: 1, hasUniqueId: false };
+    }
+
+    const plainSkuMatch = clean.match(/^([A-Z]{3}\d{4})$/);
+    if (plainSkuMatch) {
+        return { valid: true, kind: "single", fullCode: clean, sku: plainSkuMatch[1], addQty: 1, hasUniqueId: false };
+    }
+
+    return { valid: false, fullCode: clean, sku: null };
+}
+
+function handleQrScan(rawValue) {
+    const clean = rawValue.trim().toUpperCase();
+    if (!clean) return;
+
+    const parsed = parseScannedQr(clean);
+
+    if (!parsed.valid) {
+        currentWrongSkuCount++;
+        playBeep("error");
+        setScanFeedback("err-wrong", "alert", `Sai định dạng mã: "${clean}"`);
+        addCurrentScanLog(clean, "—", "err", "Sai mã");
+        updateCounterDisplay();
+        return;
+    }
+
+    // Nhãn Hộp (BOXLAB-SA/BE-SKU-SL-XXXXXX): quét ghi nhận trước theo Thương hiệu + SKU, không khóa phiên đếm lẻ
+    if (parsed.kind === "boxlabel") {
+        if (allSessionUniqueCodes.has(parsed.fullCode)) {
+            currentDuplicateCount++;
+            playBeep("duplicate");
+            setScanFeedback("warn-dup", "warn", `Trùng QR Nhãn Hộp! [${parsed.fullCode}] đã quét trước đó.`);
+            addCurrentScanLog(clean, "0", "dup", "Trùng Hộp");
+            updateCounterDisplay();
+            return;
+        }
+        allSessionUniqueCodes.add(parsed.fullCode);
+        preScannedBoxLabels.unshift({
+            id: Date.now() + Math.floor(Math.random() * 1000),
+            fullCode: parsed.fullCode,
+            brand: parsed.brand,
+            sku: parsed.sku,
+            fullLabel: `${parsed.brand}-${parsed.sku}`,
+            qty: parsed.addQty
+        });
+        saveInventoryToStorage();
+        renderPreBoxBatch();
+        updateCounterDisplay();
+        playBeep("box");
+        const brandTotalForSku = getPreBoxPiecesForSku(parsed.sku, parsed.brand);
+        setScanFeedback("ok", "ok", `Đã quét Nhãn Hộp [${parsed.brand}-${parsed.sku}: +${parsed.addQty}] → Tổng Nhãn Hộp mã này: ${brandTotalForSku}`);
+        addCurrentScanLog(clean, `+${parsed.addQty}`, "box", `Hộp ${parsed.brand}`);
+        return;
+    }
+
+    if (!lockedTargetSku) {
+        lockedTargetSku = parsed.sku;
+        updateCountVerifyUI();
+    }
+
+    if (parsed.sku !== lockedTargetSku) {
+        currentWrongSkuCount++;
+        playBeep("error");
+        setScanFeedback("err-wrong", "alert", `Sai SKU! Đang đếm [${lockedTargetSku}] nhưng bắn nhầm [${parsed.sku}]`);
+        addCurrentScanLog(clean, "0", "err", "Sai " + parsed.sku);
+        updateCounterDisplay();
+        return;
+    }
+
+    if (parsed.hasUniqueId && allSessionUniqueCodes.has(parsed.fullCode)) {
+        currentDuplicateCount++;
+        playBeep("duplicate");
+        setScanFeedback("warn-dup", "warn", `Trùng mã QR! [${parsed.fullCode}] đã đếm trước đó.`);
+        addCurrentScanLog(clean, "0", "dup", "Trùng QR");
+        updateCounterDisplay();
+        return;
+    }
+
+    if (parsed.hasUniqueId) {
+        allSessionUniqueCodes.add(parsed.fullCode);
+        saveInventoryToStorage();
+    }
+
+    if (parsed.kind === "box") {
+        currentBoxCount++;
+        currentBoxPieces += parsed.addQty;
+        playBeep("box");
+    } else {
+        currentSinglePieces += parsed.addQty;
+        playBeep("ok");
+    }
+
+    const totalNow = currentBoxPieces + currentSinglePieces;
+    const typeLabel = parsed.kind === "box" ? `QR Box (+${parsed.addQty})` : "Tem lẻ (+1)";
+
+    setScanFeedback("ok", "ok", `${typeLabel} → Tổng [${lockedTargetSku}]: ${totalNow}`);
+    addCurrentScanLog(clean, `+${parsed.addQty}`, parsed.kind === "box" ? "box" : "ok", parsed.kind === "box" ? "QR Box" : "Tem lẻ");
+    updateCounterDisplay();
+}
+
+function addCurrentScanLog(code, addText, statusType, statusLabel) {
+    currentScanLogs.unshift({ code, addText, statusType, statusLabel });
+    if (currentScanLogs.length > 150) currentScanLogs.pop();
+    renderCurrentScanLogs();
+}
+
+function renderCurrentScanLogs() {
+    const tbody = document.getElementById("scanHistoryBody");
+    if (currentScanLogs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: var(--text-muted); padding: 28px;">Chưa có lượt quét nào trong phiên.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = currentScanLogs.map(item => {
+        let badgeClass = "tag-ok";
+        if (item.statusType === "box") badgeClass = "tag-box";
+        if (item.statusType === "dup") badgeClass = "tag-dup";
+        if (item.statusType === "err") badgeClass = "tag-err";
+
+        return `
+            <tr>
+                <td class="mono" style="font-weight: 600; font-size: 11.5px;">${esc(item.code)}</td>
+                <td class="num-tabular"><b style="color: ${item.addText === '0' ? 'var(--text-muted)' : 'var(--accent-primary)'};">${esc(item.addText)}</b></td>
+                <td><span class="status-tag ${badgeClass}">${esc(item.statusLabel)}</span></td>
+            </tr>
+        `;
+    }).join("");
+}
+
+function clearActiveCounters() {
+    lockedTargetSku = "";
+    currentBoxCount = 0;
+    currentBoxPieces = 0;
+    currentSinglePieces = 0;
+    currentDuplicateCount = 0;
+    currentWrongSkuCount = 0;
+    currentScanLogs = [];
+    document.getElementById("qrScannerInput").value = "";
+    updateCountVerifyUI();
+    renderCurrentScanLogs();
+}
+
+function commitCurrentSkuSession() {
+    const totalPieces = currentBoxPieces + currentSinglePieces;
+    if (!lockedTargetSku || totalPieces === 0) {
+        alert("Chưa có dữ liệu hợp lệ nào để chốt. Hãy quét ít nhất 1 mã QR trước.");
+        document.getElementById("qrScannerInput").focus();
+        return;
+    }
+
+    const parsed = parseSkuCode(lockedTargetSku);
+    const desc = parsed.valid ? `${parsed.line1} • ${parsed.line2} • ${parsed.line3}` : "SKU ngoài danh mục";
+    const nowTime = new Date().toLocaleTimeString("vi-VN", { hour12: false });
+    const brandCode = (selectedAuditBrand === "SA" || selectedAuditBrand === "BE") ? selectedAuditBrand : "ALL";
+    const preBoxCnt = getPreBoxCountForSku(lockedTargetSku, brandCode);
+    const preBoxPcs = getPreBoxPiecesForSku(lockedTargetSku, brandCode);
+    const finalTotalPieces = totalPieces + preBoxPcs;
+    const expectedQty = getExpectedQtyForSku(lockedTargetSku, brandCode);
+    const diffQty = (expectedQty !== null && expectedQty !== undefined) ? (finalTotalPieces - expectedQty) : null;
+
+    // Tiêu thụ các nhãn hộp đã quét trước thuộc SKU & thương hiệu này sau khi chốt
+    if (preBoxCnt > 0) {
+        preScannedBoxLabels = preScannedBoxLabels.filter(
+            x => !(x.sku === lockedTargetSku && (brandCode === "ALL" || x.brand === brandCode))
+        );
+        renderPreBoxBatch();
+    }
+
+    committedRows.unshift({
+        id: Date.now(),
+        sku: lockedTargetSku,
+        brand: brandCode,
+        displayCode: getDisplayCodeWithBrand(lockedTargetSku, brandCode),
+        desc,
+        boxLabelCount: preBoxCnt,
+        boxLabelPieces: preBoxPcs,
+        scannedPieces: totalPieces,
+        boxCount: currentBoxCount,
+        boxPieces: currentBoxPieces,
+        singlePieces: currentSinglePieces,
+        expectedQty,
+        totalPieces: finalTotalPieces,
+        diffQty,
+        time: nowTime
+    });
+
+    saveInventoryToStorage();
+    renderCommittedSummary();
+
+    const finishedSku = lockedTargetSku;
+    clearActiveCounters();
+    playBeep("ok");
+    setScanFeedback("ok", "ok", `Đã chốt [${finishedSku}: ${totalPieces}]. Sẵn sàng quét mã mới!`);
+    document.getElementById("qrScannerInput").focus();
+}
+
+function resetCurrentSkuOnly() {
+    if (!lockedTargetSku && currentDuplicateCount === 0 && currentWrongSkuCount === 0) {
+        document.getElementById("qrScannerInput").focus();
+        return;
+    }
+    if (!confirm("Hủy bộ đếm của mã đang quét dở này? (Các mã đã chốt ở cột phải vẫn giữ nguyên)")) return;
+
+    currentScanLogs.forEach(log => {
+        if (log.statusType === "ok" || log.statusType === "box") {
+            allSessionUniqueCodes.delete(log.code);
+        }
+    });
+    saveInventoryToStorage();
+
+    clearActiveCounters();
+    setScanFeedback("", "info", "Đã hủy mã đang đếm. Mời bắn mã QR đầu tiên của lô mới.");
+    document.getElementById("qrScannerInput").focus();
+}
+
+function getFilteredCommittedRows() {
+    if (selectedAuditBrand === "SA" || selectedAuditBrand === "BE") {
+        return committedRows.filter(r => (r.brand || "ALL") === selectedAuditBrand);
+    }
+    return committedRows;
+}
+
+function renderCommittedSummary() {
+    const tbody = document.getElementById("committedSummaryBody");
+    const visibleRows = getFilteredCommittedRows();
+    document.getElementById("totalCommittedSkuBadge").textContent = `${visibleRows.length} mã`;
+    document.getElementById("kpiBrandLbl").textContent = selectedAuditBrand === "ALL" ? "Tất cả" : selectedAuditBrand;
+
+    // Tính tổng theo thương hiệu đang chọn từ dữ liệu file & đã chốt
+    let sumExpected = 0;
+    Object.entries(importedTargets).forEach(([k, v]) => {
+        if (selectedAuditBrand === "ALL" || k.startsWith(selectedAuditBrand + "-")) {
+            sumExpected += (Number(v) || 0);
+        }
+    });
+    const sumActual = visibleRows.reduce((acc, r) => acc + (Number(r.totalPieces) || 0), 0);
+    const sumDiff = sumActual - sumExpected;
+
+    const kpiExpEl = document.getElementById("kpiTotalExpected");
+    const kpiActEl = document.getElementById("kpiTotalActual");
+    const kpiDiffEl = document.getElementById("kpiTotalDiff");
+    if (kpiExpEl) kpiExpEl.textContent = `${sumExpected}`;
+    if (kpiActEl) kpiActEl.textContent = `${sumActual}`;
+    if (kpiDiffEl) {
+        kpiDiffEl.textContent = sumDiff === 0 ? "0" : (sumDiff > 0 ? `+${sumDiff}` : `${sumDiff}`);
+        kpiDiffEl.className = "kpi-mini-val " + getDiffClass(sumDiff);
+    }
+
+    if (visibleRows.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 42px;">
+                    Chưa có mã nào được chốt cho lựa chọn <b>${esc(selectedAuditBrand)}</b>.<br>Đếm xong 1 mã, bấm <b>Chốt Mã</b> hoặc nhấn <b>Enter</b> để lưu sang đây.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = visibleRows.map(row => {
+        const expVal = (row.expectedQty !== null && row.expectedQty !== undefined) ? row.expectedQty : getExpectedQtyForSku(row.sku, row.brand);
+        const hasExp = (expVal !== null && expVal !== undefined);
+        const diffVal = hasExp ? (row.totalPieces - expVal) : null;
+        const codeText = row.displayCode || row.sku;
+        const boxLblPcs = Number(row.boxLabelPieces) || 0;
+        const scannedPcs = (row.scannedPieces !== undefined && row.scannedPieces !== null) ? row.scannedPieces : (row.totalPieces - boxLblPcs);
+
+        return `
+            <tr>
+                <td>
+                    <div class="mono" style="font-weight: 800; color: var(--accent-primary); font-size: 13px;">${esc(codeText)} <span style="font-weight: 400; color: var(--text-muted); font-size: 11px;">(${esc(row.time)})</span></div>
+                    <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 2px;">${esc(row.desc)} • <span class="num-tabular">${row.boxCount} Box / ${row.singlePieces} Lẻ</span></div>
+                </td>
+                <td class="num-tabular" style="text-align: right; font-weight: 700; color: var(--text-secondary);">${hasExp ? expVal : "—"}</td>
+                <td class="num-tabular" style="text-align: right; font-weight: 700; color: var(--accent-primary);">${boxLblPcs}</td>
+                <td class="num-tabular" style="text-align: right; font-weight: 700; color: var(--text-primary);">${scannedPcs}</td>
+                <td class="num-tabular" style="text-align: right;"><b style="font-size: 14px; color: var(--text-primary);">${row.totalPieces}</b></td>
+                <td class="num-tabular ${getDiffClass(diffVal)}" style="text-align: right; font-weight: 800; font-size: 12.5px;">${hasExp ? (diffVal === 0 ? "0" : (diffVal > 0 ? "+" + diffVal : diffVal)) : "—"}</td>
+                <td>
+                    <button class="icon-del-btn" title="Xóa dòng" onclick="deleteCommittedRow(${row.id})">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join("");
+}
+
+function deleteCommittedRow(rowId) {
+    if (!confirm("Xóa dòng kiểm kê này khỏi bảng tổng hợp?")) return;
+    committedRows = committedRows.filter(r => r.id !== rowId);
+    saveInventoryToStorage();
+    renderCommittedSummary();
+}
+
+function clearAllCommittedData() {
+    if (committedRows.length === 0 && allSessionUniqueCodes.size === 0 && preScannedBoxLabels.length === 0) return;
+    if (!confirm("Xóa TOÀN BỘ bảng tổng hợp kiểm kê, nhãn hộp đã quét và lịch sử chống trùng để bắt đầu ca mới?")) return;
+    committedRows = [];
+    preScannedBoxLabels = [];
+    allSessionUniqueCodes.clear();
+    saveInventoryToStorage();
+    renderPreBoxBatch();
+    renderCommittedSummary();
+    clearActiveCounters();
+    setScanFeedback("", "info", "Đã làm mới toàn bộ ca kiểm kê.");
+}
+
+function copyInventorySummary() {
+    const rowsToCopy = getFilteredCommittedRows();
+    if (rowsToCopy.length === 0) {
+        alert("Chưa có dữ liệu đã chốt để copy.");
+        return;
+    }
+    const header = "STT\tMã Thương Hiệu - SKU\tThông tin sản phẩm\tSL File\tSL Nhãn Hộp\tSL Quét Box/Lẻ\tTổng Thực Tế\tChênh Lệch\tSố Box\tSố Lẻ\tGiờ Chốt";
+    const lines = rowsToCopy.map((r, i) => {
+        const expVal = (r.expectedQty !== null && r.expectedQty !== undefined) ? r.expectedQty : "";
+        const boxLblPcs = Number(r.boxLabelPieces) || 0;
+        const scannedPcs = (r.scannedPieces !== undefined && r.scannedPieces !== null) ? r.scannedPieces : (r.totalPieces - boxLblPcs);
+        const diffVal = expVal !== "" ? (r.totalPieces - expVal) : "";
+        return `${rowsToCopy.length - i}\t${r.displayCode || r.sku}\t${r.desc}\t${expVal}\t${boxLblPcs}\t${scannedPcs}\t${r.totalPieces}\t${diffVal}\t${r.boxCount}\t${r.singlePieces}\t${r.time}`;
+    });
+    const tsv = [header, ...lines].join("\n");
+    navigator.clipboard.writeText(tsv).then(() => {
+        alert("Đã copy bảng tổng hợp! Mở Google Sheets hoặc Excel và bấm Ctrl+V để dán.");
+    }).catch(() => {
+        alert("Trình duyệt chặn copy tự động. Vui lòng dùng nút Xuất Excel (.CSV).");
+    });
+}
+
+function exportInventoryCsv() {
+    const rowsToExport = getFilteredCommittedRows();
+    if (rowsToExport.length === 0) {
+        alert("Chưa có dữ liệu đã chốt để xuất file.");
+        return;
+    }
+    const header = ["STT", "Ma Thuong Hieu - SKU", "Thong tin san pham", "SL File", "SL Nhan Hop", "SL Quet Box/Le", "Tong Thuc Te", "Chenh Lech", "So Box", "So Mieng Box", "So Le", "Gio Chot"];
+    const rows = rowsToExport.map((r, i) => {
+        const expVal = (r.expectedQty !== null && r.expectedQty !== undefined) ? r.expectedQty : "";
+        const boxLblPcs = Number(r.boxLabelPieces) || 0;
+        const scannedPcs = (r.scannedPieces !== undefined && r.scannedPieces !== null) ? r.scannedPieces : (r.totalPieces - boxLblPcs);
+        const diffVal = expVal !== "" ? (r.totalPieces - expVal) : "";
+        return [
+            rowsToExport.length - i,
+            r.displayCode || r.sku,
+            `"${r.desc.replace(/"/g, '""')}"`,
+            expVal,
+            boxLblPcs,
+            scannedPcs,
+            r.totalPieces,
+            diffVal,
+            r.boxCount,
+            r.boxPieces,
+            r.singlePieces,
+            r.time
+        ];
+    });
+    const csvContent = "\uFEFF" + [header.join(","), ...rows.map(e => e.join(","))].join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const dateStr = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `KiemKe_GreenLara_${selectedAuditBrand}_${dateStr}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+const scannerInputEl = document.getElementById("qrScannerInput");
+let scanAutoTimer = null;
+
+scannerInputEl.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        clearTimeout(scanAutoTimer);
+        const val = scannerInputEl.value.trim();
+        if (val) {
+            scannerInputEl.value = "";
+            handleQrScan(val);
+        } else if (lockedTargetSku && (currentBoxPieces + currentSinglePieces) > 0) {
+            commitCurrentSkuSession();
+        }
+    }
+});
+
+scannerInputEl.addEventListener("input", function() {
+    clearTimeout(scanAutoTimer);
+    const val = scannerInputEl.value.trim();
+    if (/^(?:GLR-[A-Z]{3}\d{4}-[A-Z0-9]{8}|BOX-[A-Z]{3}\d{4}-\d+-[A-Z0-9]{6}|BOXLAB-(?:SA|BE)-[A-Z]{3}\d{4}-\d+-[A-Z0-9]{6})$/i.test(val)) {
+        scanAutoTimer = setTimeout(() => {
+            const currentVal = scannerInputEl.value;
+            scannerInputEl.value = "";
+            handleQrScan(currentVal);
+        }, 120);
+    }
+});
+
+
+document.addEventListener("keydown", function(e) {
+    if (e.key !== "Enter") return;
+    if (activeStation !== "audit") return;
+    const modal = document.getElementById("pasteImportModal");
+    if (modal && modal.classList.contains("open")) return;
+    const active = document.activeElement;
+    if (active === scannerInputEl) return;
+    if (active && (active.tagName === "TEXTAREA" || active.tagName === "SELECT" || active.tagName === "BUTTON")) return;
+    if (lockedTargetSku && (currentBoxPieces + currentSinglePieces) > 0) {
+        e.preventDefault();
+        commitCurrentSkuSession();
+    }
+});
+
+
+function getPreBoxPiecesForSku(sku, brandCode) {
+    return preScannedBoxLabels
+        .filter(item => item.sku === sku && (!brandCode || brandCode === "ALL" || item.brand === brandCode))
+        .reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+}
+
+function getPreBoxCountForSku(sku, brandCode) {
+    return preScannedBoxLabels
+        .filter(item => item.sku === sku && (!brandCode || brandCode === "ALL" || item.brand === brandCode))
+        .length;
+}
+
+function renderPreBoxBatch() {
+    const badge = document.getElementById("boxBatchTotalBadge");
+    const listEl = document.getElementById("preBoxChipsList");
+    const brandLbl = document.getElementById("preBoxBrandFilterLbl");
+    if (brandLbl) brandLbl.textContent = selectedAuditBrand === "ALL" ? "Tất cả" : selectedAuditBrand;
+
+    const filtered = preScannedBoxLabels.filter(
+        x => selectedAuditBrand === "ALL" || x.brand === selectedAuditBrand
+    );
+    const totalBoxes = filtered.length;
+    const totalPieces = filtered.reduce((s, x) => s + (Number(x.qty) || 0), 0);
+
+    if (badge) badge.textContent = `${totalBoxes} hộp • ${totalPieces} miếng`;
+    if (!listEl) return;
+
+    if (totalBoxes === 0) {
+        listEl.innerHTML = `<span style="font-size: 11px; color: var(--text-muted);">Bắn QR trên Nhãn Hộp vào ô quét phía trên để ghi nhận trước cho <b>${esc(selectedAuditBrand)}</b>.</span>`;
+        return;
+    }
+
+    listEl.innerHTML = filtered.map(item => `
+        <span class="box-chip mono">
+            <span>${esc(item.fullLabel)} (SL:${esc(item.qty)})</span>
+            <button type="button" title="Xóa nhãn hộp" onclick="removePreBoxLabel(${item.id})">×</button>
+        </span>
+    `).join("");
+}
+
+function removePreBoxLabel(id) {
+    const target = preScannedBoxLabels.find(x => x.id === id);
+    if (target && target.fullCode) {
+        allSessionUniqueCodes.delete(target.fullCode);
+    }
+    preScannedBoxLabels = preScannedBoxLabels.filter(x => x.id !== id);
+    saveInventoryToStorage();
+    renderPreBoxBatch();
+    updateCounterDisplay();
+}
+
+
+function togglePreBoxPopover(e) {
+    if (e) e.stopPropagation();
+    const pop = document.getElementById("preBoxPopover");
+    if (pop) pop.classList.toggle("open");
+}
+
+function closePreBoxPopover() {
+    const pop = document.getElementById("preBoxPopover");
+    if (pop) pop.classList.remove("open");
+    document.getElementById("qrScannerInput").focus();
+}
+
+document.addEventListener("click", function(e) {
+    const pop = document.getElementById("preBoxPopover");
+    if (pop && pop.classList.contains("open")) {
+        pop.classList.remove("open");
+    }
+});
+
+/* =====================================================
+   KHỞI TẠO HỆ THỐNG
+===================================================== */
+updateSharedSkuCard();
+updatePrintStationUI();
+updateCountVerifyUI();
+loadSavedInventory();
+renderPreBoxBatch();
+</script>
+
+</body>
+</html>
